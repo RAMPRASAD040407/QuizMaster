@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="QuizMaster — Interactive online quiz platform built with HTML5, CSS3, and Vanilla JavaScript. Test your knowledge across Java, Python, JavaScript, HTML & CSS, and General Knowledge." />
+  <title>QuizMaster — Interactive Quiz Application</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient Background Layers -->
+  <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-3" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- Skip Navigation Link for Accessibility -->
+  <a href="#mainContent" class="skip-link">Skip to main content</a>
+
+  <!-- Header / Navigation Bar -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#home" class="brand" id="brandLogo" aria-label="QuizMaster Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M14 2.5L24 8.25V19.75L14 25.5L4 19.75V8.25L14 2.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M14 8.5L18.75 11.25V16.75L14 19.5L9.25 16.75V11.25L14 8.5Z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M12.2 14L13.5 15.3L16.3 12.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">Quiz<span class="brand-accent">Master</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active" data-nav="home">Home</a>
+        <a href="#categories" class="nav-link" data-nav="categories">Categories</a>
+        <a href="#history" class="nav-link" data-nav="history">History</a>
+        <a href="#features" class="nav-link" data-nav="features">Features</a>
+        <a href="#about" class="nav-link" data-nav="about">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="navStartBtn">
+          Start Quiz
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+          </svg>
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Application Shell -->
+  <main id="mainContent">
+    <!-- ==================== VIEW 1: HOME / LANDING ==================== -->
+    <div id="homeView" class="view active">
+      <!-- Hero Section -->
+      <section class="hero" id="home">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <div class="hero-badge">
+              <span class="badge-dot" aria-hidden="true"></span>
+              <span>Interactive Learning Platform &bull; Project 05</span>
+            </div>
+            <h1 class="hero-title">
+              Challenge Your <span class="gradient-text">Knowledge</span>
+            </h1>
+            <p class="hero-subtitle">
+              Test your skills, improve your knowledge, and track your progress with interactive quizzes.
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary btn-lg" id="heroStartBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="6 3 20 12 6 21 6 3"/>
+                </svg>
+                Start Quiz
+              </button>
+              <a href="#categories" class="btn btn-secondary btn-lg" id="exploreCategoriesBtn">
+                Explore Categories
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6"/>
+                </svg>
+              </a>
+            </div>
+            <div class="hero-metrics" aria-label="Platform Overview">
+              <div class="metric-pill">
+                <strong id="heroCategoryCount">5</strong>
+                <span>Categories</span>
+              </div>
+              <div class="metric-divider" aria-hidden="true"></div>
+              <div class="metric-pill">
+                <strong id="heroQuestionCount">60</strong>
+                <span>Questions</span>
+              </div>
+              <div class="metric-divider" aria-hidden="true"></div>
+              <div class="metric-pill">
+                <strong>10 min</strong>
+                <span>Optional Timer</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Interactive Visual Showcase -->
+          <div class="hero-visual" aria-hidden="true">
+            <div class="visual-card glass-card">
+              <div class="visual-card-header">
+                <div class="visual-dots">
+                  <span></span><span></span><span></span>
+                </div>
+                <span class="visual-chip">JavaScript Quiz</span>
+                <span class="visual-timer">09:42</span>
+              </div>
+              <div class="visual-progress">
+                <div class="visual-progress-fill" style="width: 65%"></div>
+              </div>
+              <p class="visual-q-label">Question 4 of 12</p>
+              <p class="visual-question">Which array method creates a new array with elements that pass a test?</p>
+              <div class="visual-options">
+                <div class="visual-opt"><span>A</span>map()</div>
+                <div class="visual-opt selected">
+                  <span>B</span>filter()
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div class="visual-opt"><span>C</span>forEach()</div>
+                <div class="visual-opt"><span>D</span>reduce()</div>
+              </div>
+            </div>
+
+            <div class="floating-badge floating-badge-top glass-card">
+              <span class="float-icon float-icon-green">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+              </span>
+              <div>
+                <strong>Instant Review</strong>
+                <span>Detailed explanations</span>
+              </div>
+            </div>
+
+            <div class="floating-badge floating-badge-bottom glass-card">
+              <span class="float-icon float-icon-purple">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/>
+                </svg>
+              </span>
+              <div>
+                <strong>Score Tracker</strong>
+                <span>Saved locally</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Available Quizzes / Categories Section -->
+      <section class="section" id="categories">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow">Pick Your Track</span>
+            <h2 class="section-title">Available Quiz <span class="gradient-text">Categories</span></h2>
+            <p class="section-subtitle">
+              Choose from five curated domains packed with original multiple-choice questions and instant explanations.
+            </p>
+          </div>
+          <div class="categories-grid" id="categoriesGrid" role="list">
+            <!-- Populated dynamically from JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent Quiz History / Progress Dashboard -->
+      <section class="section section-alt" id="history">
+        <div class="container">
+          <div class="section-header section-header-row">
+            <div>
+              <span class="section-eyebrow">Your Progress</span>
+              <h2 class="section-title">Recent Quiz <span class="gradient-text">Attempts</span></h2>
+              <p class="section-subtitle">
+                Your scores and completion history are automatically saved in your browser using LocalStorage.
+              </p>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm hidden" id="clearHistoryBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/>
+              </svg>
+              Clear History
+            </button>
+          </div>
+
+          <!-- Personal Stats Summary -->
+          <div class="stats-strip" id="statsStrip">
+            <div class="stat-card glass-card">
+              <span class="stat-label">Quizzes Taken</span>
+              <strong class="stat-value" id="statTotalAttempts">0</strong>
+            </div>
+            <div class="stat-card glass-card">
+              <span class="stat-label">Average Score</span>
+              <strong class="stat-value" id="statAvgScore">0%</strong>
+            </div>
+            <div class="stat-card glass-card">
+              <span class="stat-label">Best Score</span>
+              <strong class="stat-value" id="statBestScore">0%</strong>
+            </div>
+            <div class="stat-card glass-card">
+              <span class="stat-label">Questions Answered</span>
+              <strong class="stat-value" id="statTotalQuestions">0</strong>
+            </div>
+          </div>
+
+          <!-- History Table / Empty State -->
+          <div class="history-panel glass-card" id="historyPanel">
+            <!-- Populated dynamically from JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Section -->
+      <section class="section" id="features">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow">Built for Learning</span>
+            <h2 class="section-title">Everything You Need to <span class="gradient-text">Excel</span></h2>
+            <p class="section-subtitle">
+              Designed like a modern online assessment platform with thoughtful interaction, accessibility, and speed.
+            </p>
+          </div>
+
+          <div class="features-grid">
+            <article class="feature-card glass-card">
+              <div class="feature-icon icon-purple" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                </svg>
+              </div>
+              <h3>Optional Quiz Timer</h3>
+              <p>Challenge yourself with a 10-minute countdown timer featuring warning alerts and automatic submission when time runs out.</p>
+            </article>
+
+            <article class="feature-card glass-card">
+              <div class="feature-icon icon-blue" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/>
+                </svg>
+              </div>
+              <h3>Randomized Questions</h3>
+              <p>Every attempt shuffles the question order using Fisher-Yates randomization so retakes always stay fresh and engaging.</p>
+            </article>
+
+            <article class="feature-card glass-card">
+              <div class="feature-icon icon-emerald" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                </svg>
+              </div>
+              <h3>Detailed Answer Review</h3>
+              <p>Inspect every question after submission with your chosen option, the correct answer, status badges, and clear explanations.</p>
+            </article>
+
+            <article class="feature-card glass-card">
+              <div class="feature-icon icon-pink" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+                </svg>
+              </div>
+              <h3>Smart Progress Tracking</h3>
+              <p>Live progress bars, question palette navigation, and LocalStorage persistence keep your quiz journey organized.</p>
+            </article>
+
+            <article class="feature-card glass-card">
+              <div class="feature-icon icon-amber" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01"/><path d="M10 8h.01"/><path d="M14 8h.01"/><path d="M18 8h.01"/><path d="M8 12h.01"/><path d="M12 12h.01"/><path d="M16 12h.01"/><path d="M7 16h10"/>
+                </svg>
+              </div>
+              <h3>Keyboard Friendly</h3>
+              <p>Navigate smoothly with Arrow keys, select answers with 1–4 or A–D, and interact seamlessly with accessible focus states.</p>
+            </article>
+
+            <article class="feature-card glass-card">
+              <div class="feature-icon icon-cyan" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>
+                </svg>
+              </div>
+              <h3>Fully Responsive</h3>
+              <p>Adaptive grid layouts and touch-friendly controls deliver a crisp, seamless experience on phones, tablets, and desktops.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section class="section section-alt" id="about">
+        <div class="container">
+          <div class="about-card glass-card">
+            <div class="about-content">
+              <span class="section-eyebrow">About QuizMaster</span>
+              <h2 class="section-title">Master Core Concepts Through <span class="gradient-text">Active Practice</span></h2>
+              <p>
+                <strong>QuizMaster</strong> is an interactive assessment web application crafted for
+                <strong>InternCircle Full Stack Web Development – Project 05</strong>. It demonstrates clean frontend
+                architecture using only HTML5, CSS3, and Vanilla JavaScript (ES6+)—with structured arrays and objects
+                for question management, dynamic DOM rendering, state persistence, and zero external framework dependencies.
+              </p>
+              <div class="tech-pills">
+                <span class="tech-pill">HTML5 Semantic</span>
+                <span class="tech-pill">CSS3 Glassmorphism</span>
+                <span class="tech-pill">Vanilla JS (ES6+)</span>
+                <span class="tech-pill">Arrays &amp; Objects</span>
+                <span class="tech-pill">LocalStorage API</span>
+                <span class="tech-pill">WCAG Accessible</span>
+              </div>
+            </div>
+            <div class="about-highlights">
+              <div class="highlight-item">
+                <span class="highlight-num">01</span>
+                <div>
+                  <h4>Choose a Category</h4>
+                  <p>Pick any of the 5 technical or general knowledge topics.</p>
+                </div>
+              </div>
+              <div class="highlight-item">
+                <span class="highlight-num">02</span>
+                <div>
+                  <h4>Answer &amp; Navigate</h4>
+                  <p>Switch freely between questions without losing your selections.</p>
+                </div>
+              </div>
+              <div class="highlight-item">
+                <span class="highlight-num">03</span>
+                <div>
+                  <h4>Analyze &amp; Improve</h4>
+                  <p>Review scores, explanations, and track improvement over time.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== VIEW 2: QUIZ INSTRUCTIONS ==================== -->
+    <section id="instructionsView" class="view" aria-labelledby="instructionsTitle">
+      <div class="container view-container-sm">
+        <button type="button" class="back-link" id="instructionsBackBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>
+          </svg>
+          Back to Home
+        </button>
+
+        <div class="instructions-card glass-card">
+          <div class="instructions-header">
+            <div class="instructions-icon" id="instructionsCatIcon" aria-hidden="true"></div>
+            <div>
+              <span class="section-eyebrow">Quiz Setup &amp; Instructions</span>
+              <h2 id="instructionsTitle" class="instructions-title">Java Programming</h2>
+              <p id="instructionsDesc" class="instructions-desc">Master OOP, collections, exceptions, and core Java concepts.</p>
+            </div>
+          </div>
+
+          <!-- Switch Category Control -->
+          <div class="setup-group">
+            <label class="setup-label" for="setupCategorySelect">Selected Category</label>
+            <select id="setupCategorySelect" class="setup-select"></select>
+          </div>
+
+          <!-- Quick Meta Chips -->
+          <div class="instructions-meta">
+            <div class="meta-box">
+              <span class="meta-label">Questions</span>
+              <strong id="instructionsCount">12</strong>
+            </div>
+            <div class="meta-box">
+              <span class="meta-label">Time Limit</span>
+              <strong id="instructionsTime">10:00 min</strong>
+            </div>
+            <div class="meta-box">
+              <span class="meta-label">Format</span>
+              <strong>4 Options MCQ</strong>
+            </div>
+            <div class="meta-box">
+              <span class="meta-label">Order</span>
+              <strong>Randomized</strong>
+            </div>
+          </div>
+
+          <!-- Optional Timer Toggle -->
+          <div class="timer-toggle-row">
+            <div>
+              <strong>Enable Quiz Timer (10 Minutes)</strong>
+              <p>Automatically submits the quiz when the countdown reaches 00:00.</p>
+            </div>
+            <label class="toggle-switch" aria-label="Enable 10-minute quiz timer">
+              <input type="checkbox" id="timerToggle" checked />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <!-- Rules List -->
+          <div class="rules-box">
+            <h3>Before You Begin</h3>
+            <ul class="rules-list">
+              <li>You will see one multiple-choice question at a time with four answer options.</li>
+              <li>Use <strong>Previous</strong>, <strong>Next</strong>, or the numbered navigator to move freely without losing selected answers.</li>
+              <li>Every question carries equal weight. There is no negative marking for incorrect or unanswered items.</li>
+              <li>Keyboard shortcuts: press <kbd>1</kbd>–<kbd>4</kbd> or <kbd>A</kbd>–<kbd>D</kbd> to choose an option, and <kbd>&larr;</kbd>/<kbd>&rarr;</kbd> to navigate.</li>
+              <li>You will be asked to confirm before manual submission if any questions remain unanswered.</li>
+            </ul>
+          </div>
+
+          <div class="instructions-actions">
+            <button type="button" class="btn btn-secondary" id="instructionsCancelBtn">Choose Later</button>
+            <button type="button" class="btn btn-primary btn-lg" id="beginQuizBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="6 3 20 12 6 21 6 3"/>
+              </svg>
+              Begin Quiz
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: ACTIVE QUIZ ==================== -->
+    <section id="quizView" class="view" aria-label="Active Quiz Session">
+      <div class="container quiz-container">
+        <!-- Quiz Top Bar -->
+        <div class="quiz-topbar glass-card">
+          <div class="quiz-topbar-left">
+            <span class="quiz-cat-badge" id="quizCatBadge">Category</span>
+            <span class="quiz-q-indicator" id="quizQuestionIndicator">Question 1 of 12</span>
+          </div>
+
+          <div class="quiz-topbar-right">
+            <div class="quiz-timer" id="quizTimer" role="timer" aria-live="off" aria-label="Time remaining">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+              </svg>
+              <span id="timerDisplay">10:00</span>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="restartQuizBtn" title="Restart quiz">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
+              </svg>
+              <span class="btn-label-desktop">Restart</span>
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" id="exitQuizBtn" title="Exit to home">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+              </svg>
+              <span class="btn-label-desktop">Exit</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="quiz-progress-wrap">
+          <div class="quiz-progress-meta">
+            <span id="progressAnsweredText">0 of 12 answered</span>
+            <span id="progressPercentText">0% complete</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="quizProgressBar">
+            <div class="progress-fill" id="quizProgressFill"></div>
+          </div>
+        </div>
+
+        <!-- Quiz Main Grid -->
+        <div class="quiz-layout">
+          <!-- Question Card -->
+          <div class="question-card glass-card" id="questionCard">
+            <div class="question-header-meta">
+              <span class="question-num-chip" id="questionNumChip">Q1</span>
+              <button type="button" class="clear-answer-btn hidden" id="clearAnswerBtn">Clear selection</button>
+            </div>
+
+            <h2 class="question-text" id="questionText">Loading question...</h2>
+
+            <div class="options-list" id="optionsList" role="radiogroup" aria-labelledby="questionText">
+              <!-- Populated dynamically -->
+            </div>
+
+            <div class="quiz-nav-actions">
+              <button type="button" class="btn btn-secondary" id="prevQuestionBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>
+                </svg>
+                Previous
+              </button>
+
+              <div class="quiz-nav-right">
+                <button type="button" class="btn btn-primary" id="nextQuestionBtn">
+                  Next
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                  </svg>
+                </button>
+                <button type="button" class="btn btn-success" id="submitQuizBtn">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                  Submit Quiz
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Question Navigator Palette -->
+          <aside class="palette-card glass-card" aria-label="Question Navigator">
+            <div class="palette-header">
+              <h3>Question Map</h3>
+              <span class="palette-count" id="paletteCount">0/12</span>
+            </div>
+            <div class="palette-grid" id="paletteGrid">
+              <!-- Populated dynamically -->
+            </div>
+            <div class="palette-legend">
+              <span><i class="legend-dot legend-current"></i>Current</span>
+              <span><i class="legend-dot legend-answered"></i>Answered</span>
+              <span><i class="legend-dot legend-unanswered"></i>Unanswered</span>
+            </div>
+            <p class="palette-hint">Tip: Use keys <kbd>1</kbd>–<kbd>4</kbd> or <kbd>A</kbd>–<kbd>D</kbd> to select, and <kbd>&larr;</kbd> <kbd>&rarr;</kbd> to switch questions.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: RESULTS DASHBOARD ==================== -->
+    <section id="resultsView" class="view" aria-labelledby="resultsHeading">
+      <div class="container view-container-md">
+        <div class="results-hero glass-card">
+          <div class="results-badge-row">
+            <span class="quiz-cat-badge" id="resultCategoryBadge">JavaScript</span>
+            <span class="result-date" id="resultDate">Completed just now</span>
+          </div>
+
+          <div class="results-main-grid">
+            <!-- Score Circle -->
+            <div class="score-circle-wrap" aria-label="Final Score Percentage">
+              <svg class="score-ring" width="200" height="200" viewBox="0 0 200 200">
+                <defs>
+                  <linearGradient id="scoreRingGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#8b5cf6" />
+                    <stop offset="50%" stop-color="#3b82f6" />
+                    <stop offset="100%" stop-color="#38bdf8" />
+                  </linearGradient>
+                </defs>
+                <circle class="score-ring-track" cx="100" cy="100" r="84" />
+                <circle class="score-ring-progress" id="scoreRingProgress" cx="100" cy="100" r="84" />
+              </svg>
+              <div class="score-circle-center">
+                <strong id="resultPercentage">0%</strong>
+                <span id="resultGradeLabel">Score</span>
+              </div>
+            </div>
+
+            <!-- Performance Summary -->
+            <div class="results-summary">
+              <h2 id="resultsHeading" class="results-title">Performance Summary</h2>
+              <p id="resultMessage" class="results-message">Great effort! Review your answers below to reinforce your understanding.</p>
+
+              <div class="results-stats-grid">
+                <div class="result-stat">
+                  <span class="rs-label">Total Questions</span>
+                  <strong class="rs-value" id="resTotal">0</strong>
+                </div>
+                <div class="result-stat rs-correct">
+                  <span class="rs-label">Correct</span>
+                  <strong class="rs-value" id="resCorrect">0</strong>
+                </div>
+                <div class="result-stat rs-incorrect">
+                  <span class="rs-label">Incorrect</span>
+                  <strong class="rs-value" id="resIncorrect">0</strong>
+                </div>
+                <div class="result-stat rs-unanswered">
+                  <span class="rs-label">Unanswered</span>
+                  <strong class="rs-value" id="resUnanswered">0</strong>
+                </div>
+              </div>
+
+              <p class="result-time-note" id="resultTimeNote"></p>
+
+              <div class="results-actions">
+                <button type="button" class="btn btn-primary" id="reviewAnswersBtn">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>
+                  </svg>
+                  Review Answers
+                </button>
+                <button type="button" class="btn btn-secondary" id="retakeQuizBtn">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
+                  </svg>
+                  Retake Quiz
+                </button>
+                <button type="button" class="btn btn-ghost" id="resultsHomeBtn">
+                  Back to Home
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Answer Review Section -->
+        <div class="review-section hidden" id="reviewSection">
+          <div class="review-header">
+            <div>
+              <span class="section-eyebrow">Detailed Breakdown</span>
+              <h3 class="review-title">Answer Review</h3>
+            </div>
+            <div class="review-filters" role="group" aria-label="Filter reviewed answers">
+              <button type="button" class="filter-chip active" data-filter="all">All</button>
+              <button type="button" class="filter-chip" data-filter="correct">Correct</button>
+              <button type="button" class="filter-chip" data-filter="incorrect">Incorrect</button>
+              <button type="button" class="filter-chip" data-filter="unanswered">Unanswered</button>
+            </div>
+          </div>
+          <div class="review-list" id="reviewList">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="siteFooter">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="brand" aria-label="QuizMaster Home">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M14 2.5L24 8.25V19.75L14 25.5L4 19.75V8.25L14 2.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M14 8.5L18.75 11.25V16.75L14 19.5L9.25 16.75V11.25L14 8.5Z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M12.2 14L13.5 15.3L16.3 12.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-text">Quiz<span class="brand-accent">Master</span></span>
+        </a>
+        <p>Challenge your knowledge with interactive quizzes, instant answer reviews, and local progress tracking.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="#home" data-footer-nav="home">Home</a></li>
+          <li><a href="#categories" data-footer-nav="categories">Categories</a></li>
+          <li><a href="#history" data-footer-nav="history">Quiz History</a></li>
+          <li><a href="#features" data-footer-nav="features">Features</a></li>
+          <li><a href="#about" data-footer-nav="about">About</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul id="footerCategoriesList">
+          <!-- Populated dynamically -->
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Project Info</h4>
+        <p class="footer-meta">InternCircle Full Stack Web Development<br /><strong>Project 05 &mdash; Interactive Quiz App</strong></p>
+        <p class="footer-meta">Built with HTML5, CSS3 &amp; Vanilla JS.</p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="footerYear">2026</span> QuizMaster. All rights reserved.</p>
+      <p>Designed for focused learning &amp; portfolio excellence.</p>
+    </div>
+  </footer>
+
+  <!-- Reusable Confirmation Modal -->
+  <div class="modal-backdrop hidden" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalMessage">
+    <div class="modal-card glass-card">
+      <div class="modal-icon" id="modalIcon" aria-hidden="true"></div>
+      <h3 id="modalTitle" class="modal-title">Confirm Action</h3>
+      <p id="modalMessage" class="modal-message">Are you sure you want to proceed?</p>
+      <div class="modal-extra hidden" id="modalExtra"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="modalCancelBtn">Cancel</button>
+        <button type="button" class="btn btn-primary" id="modalConfirmBtn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
